@@ -1,0 +1,61 @@
+{% extends "admin/change_form.html" %} {% block content %}
+<div id="content-main">
+  <form
+    id="carbon-compensation-form"
+    method="post"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <h2>Carbon Compensation</h2>
+      <div class="form-row field-calculation">
+        {{ adminform.form.calculation.errors }}
+        <label>{{ adminform.form.calculation.label }}</label>
+        {{ adminform.form.calculation }}
+      </div>
+      <div class="form-row field-compensation_date">
+        {{ adminform.form.compensation_date.errors }}
+        <label>{{ adminform.form.compensation_date.label }}</label>
+        {{ adminform.form.compensation_date }}
+      </div>
+      <div class="form-row field-projects">
+        {{ adminform.form.projects.errors }}
+        <label>{{ adminform.form.projects.label }}</label>
+        {{ adminform.form.projects }}
+      </div>
+    </fieldset>
+    <div id="projects-formset">
+      <!-- Aquí se mostrarán los campos adicionales para los objetos JSON -->
+    </div>
+    <button type="button" id="add-project-btn">Add Project</button>
+    <button type="submit" class="default">Save</button>
+  </form>
+</div>
+{% endblock %} {% block admin_change_form_document_ready %} {{ block.super }}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var addProjectBtn = document.getElementById("add-project-btn");
+    var projectsFormset = document.getElementById("projects-formset");
+    var projectIndex = 0;
+
+    function createProjectFields() {
+      var projectFields = `
+          <div class="project-fields">
+            <input type="text" name="project_id_${projectIndex}" placeholder="Project ID">
+            <input type="url" name="certificate_url_${projectIndex}" placeholder="Certificate URL">
+            <input type="text" name="description_${projectIndex}" placeholder="Description">
+            <input type="number" name="tons_${projectIndex}" placeholder="Tons">
+          </div>
+        `;
+      return projectFields;
+    }
+
+    addProjectBtn.addEventListener("click", function () {
+      var projectFields = createProjectFields();
+      projectsFormset.insertAdjacentHTML("beforeend", projectFields);
+      projectIndex++;
+    });
+  });
+</script>
+{% endblock %}

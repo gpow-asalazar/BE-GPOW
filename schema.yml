@@ -1,0 +1,1430 @@
+openapi: 3.0.3
+info:
+  title: GPOW BACKEND API
+  version: 0.0.0
+paths:
+  /api/accept-order/:
+    post:
+      operationId: api_accept_order_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/add-client:
+    post:
+      operationId: api_add_client_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cancel-order:
+    post:
+      operationId: api_cancel_order_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cancel-vps/{vpsid}:
+    get:
+      operationId: api_cancel_vps_retrieve
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cancel_vps_create
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/carbon-certificate:
+    post:
+      operationId: api_carbon_certificate_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/carbon-compensation:
+    get:
+      operationId: api_carbon_compensation_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/carbon-project-details/{project_id}:
+    get:
+      operationId: api_carbon_project_details_retrieve
+      parameters:
+      - in: path
+        name: project_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/carbon-projects:
+    get:
+      operationId: api_carbon_projects_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/check-client/{email}:
+    get:
+      operationId: api_check_client_retrieve
+      parameters:
+      - in: path
+        name: email
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/check-promo-code/{code}:
+    get:
+      operationId: api_check_promo_code_retrieve
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/client-dashboard/{client_id}:
+    get:
+      operationId: api_client_dashboard_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/client-invoice-detail/{id}:
+    get:
+      operationId: api_client_invoice_detail_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/client-invoices/{client_id}:
+    get:
+      operationId: api_client_invoices_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/client-order-detail/{id}:
+    get:
+      operationId: api_client_order_detail_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/client-orders/{client_id}:
+    get:
+      operationId: api_client_orders_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/client-payment-method/:
+    get:
+      operationId: api_client_payment_method_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_client_payment_method_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_client_payment_method_update
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_client_payment_method_destroy
+      tags:
+      - api
+      responses:
+        '204':
+          description: No response body
+  /api/client-payment-method/{customerId}/:
+    get:
+      operationId: api_client_payment_method_retrieve_2
+      parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_client_payment_method_create_2
+      parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_client_payment_method_update_2
+      parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_client_payment_method_destroy_2
+      parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '204':
+          description: No response body
+  /api/client-products/{client_id}/:
+    get:
+      operationId: api_client_products_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/client-ssl/{client_id}:
+    get:
+      operationId: api_client_ssl_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-database-manage:
+    get:
+      operationId: api_cpanel_database_manage_retrieve
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cpanel_database_manage_create
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-database-manage/{serviceId}:
+    get:
+      operationId: api_cpanel_database_manage_retrieve_2
+      parameters:
+      - in: path
+        name: serviceId
+        schema:
+          type: string
+        required: true
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cpanel_database_manage_create_2
+      parameters:
+      - in: path
+        name: serviceId
+        schema:
+          type: string
+        required: true
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-database-users:
+    get:
+      operationId: api_cpanel_database_users_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cpanel_database_users_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_cpanel_database_users_update
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-database-users/{serviceId}:
+    get:
+      operationId: api_cpanel_database_users_retrieve_2
+      parameters:
+      - in: path
+        name: serviceId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cpanel_database_users_create_2
+      parameters:
+      - in: path
+        name: serviceId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_cpanel_database_users_update_2
+      parameters:
+      - in: path
+        name: serviceId
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-domains/{service_id}:
+    get:
+      operationId: api_cpanel_domains_retrieve
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-email-account:
+    post:
+      operationId: api_cpanel_email_account_create
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-package-info/{service_id}:
+    get:
+      operationId: api_cpanel_package_info_retrieve
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-single-sign-on/{service_id}/:
+    get:
+      operationId: api_cpanel_single_sign_on_retrieve
+      description: |-
+        Creates a new temporary user session into a client Cpanel account.
+
+        View [Cpanel documentation](https://api.docs.cpanel.net/openapi/whm/operation/create_user_session/)
+
+        **Parameters**
+        - service_id: The client service Id in whmcs
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-wordpress-manager/{service_id}:
+    get:
+      operationId: api_cpanel_wordpress_manager_retrieve
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_cpanel_wordpress_manager_create
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_cpanel_wordpress_manager_update
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/cpanel-wordpress-staging-instance/{service_id}:
+    post:
+      operationId: api_cpanel_wordpress_staging_instance_create
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/create-setup-intent/:
+    post:
+      operationId: api_create_setup_intent_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/generate-official-certificate:
+    put:
+      operationId: api_generate_official_certificate_update
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/generate-post:
+    post:
+      operationId: api_generate_post_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/get-domain-nameservers/{domain_id}:
+    get:
+      operationId: api_get_domain_nameservers_retrieve
+      parameters:
+      - in: path
+        name: domain_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/get-invoice-pdf:
+    post:
+      operationId: api_get_invoice_pdf_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/knowledgebase-article-byId/{article_id}:
+    get:
+      operationId: api_knowledgebase_article_byId_retrieve
+      parameters:
+      - in: path
+        name: article_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/knowledgebase-article/{category_id}:
+    get:
+      operationId: api_knowledgebase_article_retrieve
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/knowledgebase-category:
+    get:
+      operationId: api_knowledgebase_category_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/list-vps/{user}:
+    get:
+      operationId: api_list_vps_retrieve
+      parameters:
+      - in: path
+        name: user
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/maintenance-reports:
+    get:
+      operationId: api_maintenance_reports_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/marketing-emails:
+    post:
+      operationId: api_marketing_emails_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/name-server/:
+    post:
+      operationId: api_name_server_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_name_server_update
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_name_server_destroy
+      tags:
+      - api
+      responses:
+        '204':
+          description: No response body
+  /api/name-server/{nameserver}:
+    post:
+      operationId: api_name_server_create_2
+      parameters:
+      - in: path
+        name: nameserver
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_name_server_update_2
+      parameters:
+      - in: path
+        name: nameserver
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_name_server_destroy_2
+      parameters:
+      - in: path
+        name: nameserver
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '204':
+          description: No response body
+  /api/open-nebula:
+    get:
+      operationId: api_open_nebula_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/os-templates:
+    get:
+      operationId: api_os_templates_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_os_templates_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/payment-intent/:
+    post:
+      operationId: api_payment_intent_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/pending-invitations:
+    get:
+      operationId: api_pending_invitations_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/products-pricing/:
+    get:
+      operationId: api_products_pricing_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/received-invitation/:
+    get:
+      operationId: api_received_invitation_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/register-invoice-payment/:
+    post:
+      operationId: api_register_invoice_payment_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/remove-invited-access/{userid}:
+    delete:
+      operationId: api_remove_invited_access_destroy
+      parameters:
+      - in: path
+        name: userid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '204':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: api_schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/search-domain/{domain}/:
+    get:
+      operationId: api_search_domain_retrieve
+      parameters:
+      - in: path
+        name: domain
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/server-detail/{service_id}/:
+    get:
+      operationId: api_server_detail_retrieve
+      parameters:
+      - in: path
+        name: service_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Cpanel
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/set-default-paymethod:
+    post:
+      operationId: api_set_default_paymethod_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/ssl-approver-email:
+    post:
+      operationId: api_ssl_approver_email_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/ssl-cert:
+    get:
+      operationId: api_ssl_cert_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_ssl_cert_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/stripe-charge-customer/:
+    post:
+      operationId: api_stripe_charge_customer_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/stripe-customer/:
+    post:
+      operationId: api_stripe_customer_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/testwhmcs:
+    get:
+      operationId: api_testwhmcs_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/upgrade-product/:
+    post:
+      operationId: api_upgrade_product_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/user-affiliate/{client_id}/:
+    get:
+      operationId: api_user_affiliate_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/user-details/:
+    get:
+      operationId: api_user_details_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/user-feedback:
+    get:
+      operationId: api_user_feedback_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_user_feedback_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/user-invitation:
+    get:
+      operationId: api_user_invitation_retrieve
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_user_invitation_create
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_user_invitation_update
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_user_invitation_destroy
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/user-invitation/{client_id}/:
+    get:
+      operationId: api_user_invitation_retrieve_2
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/user-invitation/{token}:
+    get:
+      operationId: api_user_invitation_retrieve_3
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_user_invitation_create_2
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_user_invitation_update_2
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: api_user_invitation_destroy_2
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/user-products/{client_id}/:
+    get:
+      operationId: api_user_products_retrieve
+      parameters:
+      - in: path
+        name: client_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/vps-control-status/:
+    post:
+      operationId: api_vps_control_status_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/vps-cpanel-install/{vpsid}:
+    get:
+      operationId: api_vps_cpanel_install_retrieve
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/vps-ssh-keys/{vpsid}:
+    get:
+      operationId: api_vps_ssh_keys_retrieve
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_vps_ssh_keys_create
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: api_vps_ssh_keys_update
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: api_vps_ssh_keys_partial_update
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/vps-stats/{vpsid}:
+    get:
+      operationId: api_vps_stats_retrieve
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/vps-update-hostpass/{vpsid}:
+    put:
+      operationId: api_vps_update_hostpass_update
+      parameters:
+      - in: path
+        name: vpsid
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/w-actions:
+    get:
+      operationId: api_w_actions_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_w_actions_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/whois-protection/:
+    get:
+      operationId: api_whois_protection_retrieve
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_whois_protection_create
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+  /api/whois-protection/{domain}:
+    get:
+      operationId: api_whois_protection_retrieve_2
+      parameters:
+      - in: path
+        name: domain
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: api_whois_protection_create_2
+      parameters:
+      - in: path
+        name: domain
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          description: No response body
+components: {}
+tags:
+- name: Cpanel
+  descriptions: Routes related to the cpanel accounts interaction through the API.

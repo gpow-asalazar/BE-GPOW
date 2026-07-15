@@ -1,0 +1,13 @@
+services:
+  backend:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: greenpowbackend.settings.deploy
+    volumes:
+      - ./.env:/app/.env:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

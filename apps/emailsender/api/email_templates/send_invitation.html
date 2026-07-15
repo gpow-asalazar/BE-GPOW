@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %}
+<div
+  data-role="module-unsubscribe"
+  class="module"
+  role="module"
+  data-type="unsubscribe"
+  style="color: #444444; line-height: 20px; padding: 16px 16px 16px 16px"
+>
+  <p>
+    You have been granted access to {{ client_name }} account in Greenpow Cloud
+    Services (Greenpow CR SA).
+  </p>
+  <p>To accept the invite, please click on the link below.</p>
+  <p>
+    <br />
+  </p>
+
+  <p>
+    <a
+      target="_blank"
+      href="{{ url }}"
+      style="
+        background-color: #2e86c1;
+        padding: 10px 20px;
+        color: white;
+        text-decoration: none;
+      "
+      >Accept invitation</a
+    >
+  </p>
+  <br />
+  <p>
+    Invitations are valid for 7 days from the time of issue. After that time,
+    you will need to request a new invitation from the account administrator.
+  </p>
+</div>
+{% endblock %}

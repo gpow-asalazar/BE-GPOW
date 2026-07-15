@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Greenpow Cloud Services ( Greenpow CR SA) - Factura nº199638</title>
+
+    <link
+      href="/templates/twenty-one/css/all.min.css?v=acbe2c"
+      rel="stylesheet"
+    />
+    <link
+      href="/templates/twenty-one/css/theme.min.css?v=acbe2c"
+      rel="stylesheet"
+    />
+    <link href="/assets/css/fontawesome-all.min.css" rel="stylesheet" />
+    <link
+      href="/templates/twenty-one/css/invoice.min.css?v=acbe2c"
+      rel="stylesheet"
+    />
+    <script>
+      var whmcsBaseUrl = "";
+    </script>
+    <script src="/templates/twenty-one/js/scripts.min.js?v=acbe2c"></script>
+  </head>
+  <body>
+    <div class="container-fluid invoice-container">
+      <div class="row invoice-header">
+        <div
+          class="col-12 col-sm-6 justify-content-sm-between text-center text-sm-left invoice-col"
+        >
+          <p>
+            <img
+              src="dev.greenpow.network/assets/img/logo.png"
+              title="Greenpow Cloud Services  ( Greenpow CR SA)"
+            />
+          </p>
+          <h3>Factura nº199638</h3>
+        </div>
+        <div class="col-12 col-sm-6 invoice-col text-center">
+          <div class="invoice-status">
+            <span class="unpaid">No Pagada</span>
+          </div>
+
+          <div class="small-text">
+            Fecha de Vencimiento: Friday, March 8th, 2024
+          </div>
+          <div class="payment-btn-container d-print-none" align="center">
+            <div style="max-width: 200px; margin: 0 auto">
+              <script
+                src="https://www.paypal.com/sdk/js?client-id=ARj2zE0KzSend_5VEYDwjAMI4Cy8h9dzhk8PL4Obxthj0q10WYu2SvpmRLz9JelL1gnpMZXQNF2bGuwu&disable-card=visa%2Cmastercard%2Camex%2Cdiscover%2Cjcb%2Celo%2Chiper&currency=USD&vault=true&integration-date=2019-11-01"
+                data-partner-attribution-id="WHMCS_ST"
+              ></script>
+              <div id="paypal-button-container"></div>
+              <script>
+                if (typeof paypal !== "undefined") {
+                  paypal
+                    .Buttons({
+                      style: {
+                        layout: "vertical",
+                        label: "checkout",
+                      },
+                      createSubscription: function (data, actions) {
+                        return fetch(
+                          "/paypal/checkout/order/create?invoiceid=199638",
+                          {
+                            method: "post",
+                            headers: {
+                              "content-type": "application/json",
+                            },
+                            body: JSON.stringify({
+                              token: "74aec8a7d6f5c6f365cb5f59538032eacf480855",
+                            }),
+                          }
+                        )
+                          .then(function (res) {
+                            return res.json();
+                          })
+                          .then(function (data) {
+                            return actions.subscription.create({
+                              plan_id: data.paypalPlanId,
+                              custom_id: 199638,
+                              subscriber: {
+                                name: {
+                                  given_name: "Isaias",
+                                  surname: "Torres",
+                                },
+                                email_address: "linknin3@gmail.com",
+                              },
+                              auto_renewal: true,
+                              application_context: {
+                                brand_name:
+                                  "Greenpow Cloud Services  ( Greenpow CR SA)",
+                                user_action: "SUBSCRIBE_NOW",
+                                payment_method: {
+                                  payer_selected: "PAYPAL",
+                                  payee_preferred: "IMMEDIATE_PAYMENT_REQUIRED",
+                                },
+                              },
+                            });
+                          });
+                      },
+                      onApprove: function (data, actions) {
+                        showOverlay("Processing payment. Please wait...");
+                        return fetch(
+                          "/paypal/checkout/payment/verify?invoiceid=199638",
+                          {
+                            method: "post",
+                            headers: {
+                              "content-type": "application/json",
+                            },
+                            body: JSON.stringify({
+                              token: "74aec8a7d6f5c6f365cb5f59538032eacf480855",
+                              invoiceid: "199638",
+                              paypalorderid: data.orderID,
+                              paypalsubid: data.subscriptionID,
+                            }),
+                          }
+                        )
+                          .then(function (res) {
+                            return res.json();
+                          })
+                          .then(function (data) {
+                            if (data.success) {
+                              if (data.redirectUrl) {
+                                window.location = data.redirectUrl;
+                              } else {
+                                window.location.reload();
+                              }
+                            } else {
+                              return actions.restart();
+                            }
+                          });
+                      },
+                      onError: function (err) {
+                        jQuery("body").after(
+                          '<div id="paypalErrorContainer" style="position:fixed;top:0;left:0;width:100%;height:100%;text-align:center;background-color:#222;color:#fff;padding-top:100px;font-size:16px;z-index:10000;">An unknown error occurred. Please try again.<br><br><button type="button" class="btn btn-default" onclick="jQuery(\'#paypalErrorContainer\').remove();">Continue</button></div>'
+                        );
+                      },
+                    })
+                    .render("#paypal-button-container");
+                } else {
+                  jQuery(document).ready(function () {
+                    jQuery("#paypal-button-container")
+                      .parent(".express-checkout-buttons")
+                      .find(".separator")
+                      .hide();
+                  });
+                }
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="row justify-content-sm-between">
+        <div
+          class="col-12 col-sm-6 order-sm-last text-sm-right invoice-col right"
+        >
+          <strong>Pagar a</strong>
+          <address class="small-text">
+            Greenpow Costa Rica SA<br />
+            Oficentro Sabana, T6 #26<br />
+            San José, Costa Rica <br />
+            +506 4001-7321<br />
+            www.greenpow.io
+          </address>
+        </div>
+        <div class="col-12 col-sm-6 invoice-col">
+          <strong>Facturado a</strong>
+          <address class="small-text">
+            micompany<br />
+            Isaias Torres<br />
+            Ciudad Jarding Casa -R40, <br />
+            Managua, Managua, 11108<br />
+            Nicaragua
+            <br /><br />
+            Cédula Jurídica / RUC ( en Caso de empresas):
+            2023-03-08T16:28:16.000Z<br />
+          </address>
+        </div>
+      </div>
+
+      <div class="row">
+        <div
+          class="col-12 col-sm-6 order-sm-last text-sm-right invoice-col right"
+        >
+          <strong>Método de Pago</strong><br />
+          <span class="small-text float-sm-right" data-role="paymethod-info">
+            <form
+              method="post"
+              action="/viewinvoice.php?id=199638"
+              class="form-inline"
+            >
+              <input
+                type="hidden"
+                name="token"
+                value="74aec8a7d6f5c6f365cb5f59538032eacf480855"
+              />
+              <select name="gateway" class="custom-select" onchange="submit()">
+                <option value="paypalcheckout" selected="selected">
+                  PayPal
+                </option>
+                <option value="banktransfer">Bank Transfer</option>
+                <option value="stripe">Stripe</option>
+              </select>
+            </form>
+          </span>
+          <br /><br />
+        </div>
+        <div class="col-12 col-sm-6 invoice-col">
+          <strong>Fecha de la Factura</strong><br />
+          <span class="small-text"> Friday, March 1st, 2024<br /><br /> </span>
+        </div>
+      </div>
+
+      <br />
+
+      <div class="card bg-default">
+        <div class="card-header">
+          <h3 class="card-title mb-0 font-size-24">
+            <strong>Productos/Servicios</strong>
+          </h3>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <td><strong>Descripción</strong></td>
+                <td width="20%" class="text-center">
+                  <strong>Importe</strong>
+                </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  GARDEN - newpayprod.com (01/03/2024 - 31/03/2024)<br />
+                  Ubicación: La ubicación más cercana a mi con Baja huella de
+                  Carbono
+                </td>
+                <td class="text-center">$290.43 USD</td>
+              </tr>
+              <tr>
+                <td class="total-row text-right"><strong>Sub Total</strong></td>
+                <td class="total-row text-center">$290.43 USD</td>
+              </tr>
+              <tr>
+                <td class="total-row text-right"><strong>Crédito</strong></td>
+                <td class="total-row text-center">$0.00 USD</td>
+              </tr>
+              <tr>
+                <td class="total-row text-right"><strong>Total</strong></td>
+                <td class="total-row text-center">$290.43 USD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="transactions-container small-text">
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <td class="text-center"><strong>Fecha Transacción</strong></td>
+                <td class="text-center"><strong>Método/Gateway</strong></td>
+                <td class="text-center"><strong>ID Transacción</strong></td>
+                <td class="text-center"><strong>Total</strong></td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center" colspan="4">
+                  No se encontraron transacciones relacionadas
+                </td>
+              </tr>
+              <tr>
+                <td class="text-right" colspan="3"><strong>Balance</strong></td>
+                <td class="text-center">$290.43 USD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="float-right btn-group btn-group-sm d-print-none">
+        <a href="javascript:window.print()" class="btn btn-default"
+          ><i class="fas fa-print"></i> Imprimir</a
+        >
+        <a href="dl.php?type=i&amp;id=199638" class="btn btn-default"
+          ><i class="fas fa-download"></i> Descargar</a
+        >
+      </div>
+    </div>
+
+    <p class="text-center d-print-none">
+      <a href="clientarea.php?action=invoices"
+        >&laquo; Volver al área de cliente</a
+      >
+    </p>
+
+    <div id="fullpage-overlay" class="w-hidden">
+      <div class="outer-wrapper">
+        <div class="inner-wrapper">
+          <img src="/assets/img/overlay-spinner.svg" alt="" />
+          <br />
+          <span class="msg"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

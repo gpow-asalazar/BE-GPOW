@@ -1,0 +1,66 @@
+{% extends "backoffice/base.html" %}
+
+{% block content %}
+<h1 class="">M2 Gestion</h1>
+
+<div class="row container mt-5">
+
+        <div class="col-xs-12 col-xl-6 mb-4">
+            <div class="card p-2">
+                <h4>Clientes de M2 sin facturar del mes actual</h4>
+                <table id="m2_clients_not_invoiced" class="display table table-hover">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Client ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-xl-6 mb-4">
+            <div class="card p-2">
+                <h4>Clientes de M2 con mas de una factura para el mes actual</h4>
+                <table id="m2_several_invoices" class="display table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Client ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Invoice Count</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-xl-6 mb-4">
+            <div class="card p-2">
+                <h4>Actualizar Monto Total de factudas M2</h4>
+                <form id="update-invoices-form">
+                    <p class="text-body-secondary">Este formulario permite actualizar el monto total de las facturas de los clientes del grupo M2 que tienen una fecha de emisión dentro del mes actual.</p>
+                    <div class="mb-3">
+                        <input type="number" step="0.01" class="form-control" id="total-amount" placeholder="Ingresa el monto" required>
+                    </div>
+                   <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                   </div>
+                </form>
+            </div>
+
+                <div class="toast-container position-fixed top-0 end-0 p-3">
+                    <div id="liveToast"  class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                      <div class="toast-body" id="toast-body">
+                      </div>
+                      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                  </div>
+                </div>
+        </div>
+
+</div>
+{% endblock %}
